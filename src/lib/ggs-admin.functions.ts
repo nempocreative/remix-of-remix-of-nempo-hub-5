@@ -29,7 +29,8 @@ export const statusAdminGgs = createServerFn({ method: "GET" }).handler(async ()
   const unlocked = session.data.ggsAdmin === true;
   // Reissue older persistent logins as browser-session cookies after this change.
   if (unlocked) await session.update({ ggsAdmin: true });
-  return { unlocked };
+  const { pengaturanServerKurangGgs } = await import("./ggs-admin.server");
+  return { unlocked, kurang: pengaturanServerKurangGgs() };
 });
 
 export const masukAdminGgs = createServerFn({ method: "POST" })

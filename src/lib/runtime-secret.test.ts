@@ -8,6 +8,7 @@ describe("Kunci runtime", () => {
   it("tetap tersedia di host lain tanpa kunci Lovable", () => {
     expect(kunciRuntime({ APP_SESSION_SECRET: "b", SUPABASE_SERVICE_ROLE_KEY: "c" })).toBe("b");
     expect(kunciRuntime({ SUPABASE_SERVICE_ROLE_KEY: "c" })).toBe("c");
+    expect(kunciRuntime({ SUPABASE_SECRET_KEY: "d" })).toBe("d");
   });
   it("kosong bila tidak ada rahasia sama sekali", () => {
     expect(kunciRuntime({})).toBe("");
