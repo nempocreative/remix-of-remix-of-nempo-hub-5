@@ -31,10 +31,12 @@
 3. [x] Team workspace sign-in at /team verified end to end — it now opens the workspace
       (Anggota, Tugas, KPI, Dokumen, Diskusi, Acara, Penggajian, Data diri, Sertifikat,
       Penyusunan Paket, Cadangan) with no console or network errors
-4. [ ] Restore GGS admin login information and CMS defaults in the deployed app; verify login and all bundled CMS sections.
+4. [x] Restore GGS admin login information and CMS defaults; verified login, 13 staff schedules,
+      18 discounts, both studio price lists, all admin menus, and the small-screen login screen.
+      The public published site is not available yet, so the final deployed address remains unchecked.
 5. [ ] Import any production records and user accounts from the original project (no export received yet)
 6. [ ] Publish the app
-6. [ ] Verify on the owner's actual old tablet after publishing (model/browser unknown; physical device unavailable here).
+7. [ ] Verify on the owner's actual old tablet after publishing (model/browser unknown; physical device unavailable here).
 
 ## Verified this session
 - GGS admin CMS at `/ggs-hair-studio/admin` opens, the built-in password logs in, and the

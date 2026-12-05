@@ -22,4 +22,9 @@ describe('GGS remix content completeness', () => {
     expect(bundledValue('diskon')).toEqual(discounts);
     expect(bundledValue('diskon')).toHaveLength(18);
   });
+  it('restores both complete studio price lists for the admin service editor', () => {
+    expect(bundledValue('layanan')).toEqual({ pria, wanita });
+    expect(bundledValue('layanan').pria.length).toBeGreaterThan(0);
+    expect(bundledValue('layanan').wanita.length).toBeGreaterThan(0);
+  });
 });
