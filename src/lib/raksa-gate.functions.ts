@@ -4,7 +4,7 @@ import { redirect } from "@tanstack/react-router";
 import { z } from "zod";
 
 export const periksaAksesRaksa = createServerFn({ method: "GET" }).handler(async () => {
-  const raw = process.env["LOVABLE_API_KEY"];
+  const raw = (await import("./runtime-secret.server")).kunciRuntime();
   if (!raw) throw new Error("Kunci sesi Raksa Bumi belum tersedia.");
   const { kunciSesiRaksa } = await import("./raksa-password.server");
   const password = kunciSesiRaksa(raw);
@@ -19,7 +19,7 @@ export const periksaAksesRaksa = createServerFn({ method: "GET" }).handler(async
 export const bukaRaksa = createServerFn({ method: "POST" })
   .inputValidator((input: unknown) => z.object({ password: z.string().min(1).max(128) }).parse(input))
   .handler(async ({ data }) => {
-    const raw = process.env["LOVABLE_API_KEY"];
+    const raw = (await import("./runtime-secret.server")).kunciRuntime();
     if (!raw) throw new Error("Kunci Raksa Bumi belum tersedia.");
     const { cocokkanKataSandiRaksa, kunciSesiRaksa } = await import("./raksa-password.server");
     const password = kunciSesiRaksa(raw);

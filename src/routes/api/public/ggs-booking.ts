@@ -21,7 +21,7 @@ export const Route = createFileRoute("/api/public/ggs-booking")({
       return Response.json({ error: "Karyawan tidak sesuai studio." }, { status: 400 });
     try {
       const ip = request.headers.get("cf-connecting-ip") ?? request.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ?? "local";
-      const secret = process.env["LOVABLE_API_KEY"];
+      const secret = (await import("@/lib/runtime-secret.server")).kunciRuntime();
       if (!secret) throw new Error("Missing runtime key");
       const hash = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`ggs-booking:${secret}:${ip}`));
       const ipHash = Array.from(new Uint8Array(hash), (v) => v.toString(16).padStart(2, "0")).join("");

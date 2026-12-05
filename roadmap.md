@@ -46,3 +46,6 @@
 - GGS admin CMS at `/ggs-hair-studio/admin` opens, the built-in password logs in, and the
   dashboard (Kasir, Booking, Karyawan, Transaksi, Diskon, Layanan, Backup) renders with no console errors.
   Entry points confirmed visible on tablet and phone: header icon `aria-label="Login admin"` and the footer "Admin" link.
+8. [x] Admin logins (GGS CMS, Raksa Bumi) and the booking endpoint no longer require the Lovable-only key:
+      `kunciRuntime()` falls back to `APP_SESSION_SECRET`, then the backend service key, so a Vercel deploy works.
+      The owner's Vercel project still needs the backend URL/keys set and the new code pushed (cannot be done from here).

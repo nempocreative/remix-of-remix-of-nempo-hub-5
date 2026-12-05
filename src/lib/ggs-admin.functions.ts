@@ -14,8 +14,9 @@ import { TEAM_GROUPS } from "../../scripts/ggs-hair-studio/team-data";
 
 async function sesiAdminGgs() {
   const { konfigurasiSesiAdminGgs } = await import("./ggs-admin.server");
+  const { kunciRuntime } = await import("./runtime-secret.server");
   setResponseHeader("Cache-Control", "private, no-store");
-  return useSession<{ ggsAdmin?: boolean }>(konfigurasiSesiAdminGgs(process.env["LOVABLE_API_KEY"] ?? ""));
+  return useSession<{ ggsAdmin?: boolean }>(konfigurasiSesiAdminGgs(kunciRuntime()));
 }
 
 async function wajibAdmin() {
