@@ -729,10 +729,10 @@ export type Database = {
       lomba_pendaftaran: {
         Row: {
           alamat: string
-          asal: string
+          asal: string | null
           biaya: number
           catatan: string | null
-          created_at: string | null
+          created_at: string
           foto_mime: string
           foto_path: string
           gelombang: number
@@ -744,17 +744,17 @@ export type Database = {
           musik_path: string
           nama_lengkap: string
           status: string
-          updated_at: string | null
+          updated_at: string
           usia: number
           whatsapp: string
         }
         ComputedFields: never
         Insert: {
           alamat: string
-          asal: string
+          asal?: string | null
           biaya: number
           catatan?: string | null
-          created_at?: string | null
+          created_at?: string
           foto_mime: string
           foto_path: string
           gelombang: number
@@ -766,16 +766,16 @@ export type Database = {
           musik_path: string
           nama_lengkap: string
           status?: string
-          updated_at?: string | null
+          updated_at?: string
           usia: number
           whatsapp: string
         }
         Update: {
           alamat?: string
-          asal?: string
+          asal?: string | null
           biaya?: number
           catatan?: string | null
-          created_at?: string | null
+          created_at?: string
           foto_mime?: string
           foto_path?: string
           gelombang?: number
@@ -787,7 +787,7 @@ export type Database = {
           musik_path?: string
           nama_lengkap?: string
           status?: string
-          updated_at?: string | null
+          updated_at?: string
           usia?: number
           whatsapp?: string
         }
