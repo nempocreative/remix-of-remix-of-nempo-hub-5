@@ -241,6 +241,58 @@ export type Database = {
         }
         Relationships: []
       }
+      donasi_bibit: {
+        Row: {
+          catatan: string | null
+          catatan_tim: string | null
+          created_at: string | null
+          dibuat: string
+          diperbarui: string
+          id: number
+          jenis_bibit: string
+          jumlah: number
+          kode: string
+          lokasi_tanam: string | null
+          nama: string
+          status: string
+          updated_at: string | null
+          whatsapp: string
+        }
+        ComputedFields: never
+        Insert: {
+          catatan?: string | null
+          catatan_tim?: string | null
+          created_at?: string | null
+          dibuat?: string
+          diperbarui?: string
+          id?: number
+          jenis_bibit: string
+          jumlah?: number
+          kode: string
+          lokasi_tanam?: string | null
+          nama: string
+          status?: string
+          updated_at?: string | null
+          whatsapp: string
+        }
+        Update: {
+          catatan?: string | null
+          catatan_tim?: string | null
+          created_at?: string | null
+          dibuat?: string
+          diperbarui?: string
+          id?: number
+          jenis_bibit?: string
+          jumlah?: number
+          kode?: string
+          lokasi_tanam?: string | null
+          nama?: string
+          status?: string
+          updated_at?: string | null
+          whatsapp?: string
+        }
+        Relationships: []
+      }
       event_tickets: {
         Row: {
           active: boolean | null
@@ -395,6 +447,102 @@ export type Database = {
           transportation_info?: Json | null
           updated_at?: string | null
           visitors?: number | null
+        }
+        Relationships: []
+      }
+      ggs_booking_hits: {
+        Row: {
+          created_at: string
+          id: string
+          ip_hash: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          ip_hash?: string | null
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          ip_hash?: string | null
+        }
+        Relationships: []
+      }
+      ggs_cms: {
+        Row: {
+          data: NonNullable<Json>
+          id: number
+          key: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          data: NonNullable<Json>
+          id?: number
+          key: string
+          updated_at?: string
+        }
+        Update: {
+          data?: NonNullable<Json>
+          id?: number
+          key?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
+      ggs_sales: {
+        Row: {
+          created_at: string
+          customer: string
+          customer_wa: string
+          discount_id: string | null
+          id: string
+          items: NonNullable<Json>
+          note: string
+          paid: number
+          payment: string
+          share_amount: number
+          share_type: string
+          share_value: number
+          staff_id: string
+          studio: string
+          total: number
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          customer?: string
+          customer_wa?: string
+          discount_id?: string | null
+          id?: string
+          items: NonNullable<Json>
+          note?: string
+          paid: number
+          payment: string
+          share_amount?: number
+          share_type?: string
+          share_value?: number
+          staff_id?: string
+          studio: string
+          total: number
+        }
+        Update: {
+          created_at?: string
+          customer?: string
+          customer_wa?: string
+          discount_id?: string | null
+          id?: string
+          items?: NonNullable<Json>
+          note?: string
+          paid?: number
+          payment?: string
+          share_amount?: number
+          share_type?: string
+          share_value?: number
+          staff_id?: string
+          studio?: string
+          total?: number
         }
         Relationships: []
       }
@@ -578,6 +726,73 @@ export type Database = {
         }
         Relationships: []
       }
+      lomba_pendaftaran: {
+        Row: {
+          alamat: string
+          asal: string
+          biaya: number
+          catatan: string | null
+          created_at: string | null
+          foto_mime: string
+          foto_path: string
+          gelombang: number
+          id: number
+          kategori: string
+          lomba_slug: string
+          musik_mime: string
+          musik_nama: string
+          musik_path: string
+          nama_lengkap: string
+          status: string
+          updated_at: string | null
+          usia: number
+          whatsapp: string
+        }
+        ComputedFields: never
+        Insert: {
+          alamat: string
+          asal: string
+          biaya: number
+          catatan?: string | null
+          created_at?: string | null
+          foto_mime: string
+          foto_path: string
+          gelombang: number
+          id?: number
+          kategori: string
+          lomba_slug: string
+          musik_mime: string
+          musik_nama: string
+          musik_path: string
+          nama_lengkap: string
+          status?: string
+          updated_at?: string | null
+          usia: number
+          whatsapp: string
+        }
+        Update: {
+          alamat?: string
+          asal?: string
+          biaya?: number
+          catatan?: string | null
+          created_at?: string | null
+          foto_mime?: string
+          foto_path?: string
+          gelombang?: number
+          id?: number
+          kategori?: string
+          lomba_slug?: string
+          musik_mime?: string
+          musik_nama?: string
+          musik_path?: string
+          nama_lengkap?: string
+          status?: string
+          updated_at?: string | null
+          usia?: number
+          whatsapp?: string
+        }
+        Relationships: []
+      }
       media_archive: {
         Row: {
           id: string
@@ -594,6 +809,25 @@ export type Database = {
           id?: string
           manifest?: NonNullable<Json>
           updated_at?: string
+        }
+        Relationships: []
+      }
+      page_content: {
+        Row: {
+          data: NonNullable<Json>
+          key: string
+          updated_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          data?: NonNullable<Json>
+          key: string
+          updated_at?: string | null
+        }
+        Update: {
+          data?: NonNullable<Json>
+          key?: string
+          updated_at?: string | null
         }
         Relationships: []
       }
@@ -781,6 +1015,61 @@ export type Database = {
         }
         Relationships: []
       }
+      portfolio_events: {
+        Row: {
+          active: boolean
+          badge: string
+          builtin_poster: string | null
+          category: string
+          created_at: string | null
+          end_date: string | null
+          id: number
+          image_url: string | null
+          link: string | null
+          location: string
+          name: string
+          slug: string
+          start_date: string
+          thumb_url: string | null
+          updated_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          badge?: string
+          builtin_poster?: string | null
+          category?: string
+          created_at?: string | null
+          end_date?: string | null
+          id?: number
+          image_url?: string | null
+          link?: string | null
+          location?: string
+          name: string
+          slug: string
+          start_date: string
+          thumb_url?: string | null
+          updated_at?: string | null
+        }
+        Update: {
+          active?: boolean
+          badge?: string
+          builtin_poster?: string | null
+          category?: string
+          created_at?: string | null
+          end_date?: string | null
+          id?: number
+          image_url?: string | null
+          link?: string | null
+          location?: string
+          name?: string
+          slug?: string
+          start_date?: string
+          thumb_url?: string | null
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
       price_list: {
         Row: {
           active: boolean | null
@@ -818,6 +1107,28 @@ export type Database = {
         }
         Relationships: []
       }
+      profiles: {
+        Row: {
+          created_at: string | null
+          display_name: string
+          id: string
+          username: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string | null
+          display_name: string
+          id: string
+          username: string
+        }
+        Update: {
+          created_at?: string | null
+          display_name?: string
+          id?: string
+          username?: string
+        }
+        Relationships: []
+      }
       promo_banners: {
         Row: {
           active: boolean | null
@@ -846,6 +1157,19 @@ export type Database = {
           link?: string | null
           sort_order?: number | null
           updated_at?: string | null
+        }
+        Relationships: []
+      }
+      raksa_titik_sampah: {
+        Row: {
+          id: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+        }
+        Update: {
+          id?: string
         }
         Relationships: []
       }
@@ -923,6 +1247,486 @@ export type Database = {
           updated_at?: string | null
           verified?: boolean | null
           wa?: string | null
+        }
+        Relationships: []
+      }
+      team_access_roles: {
+        Row: {
+          created_at: string | null
+          role: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string | null
+          role?: string
+          user_id: string
+        }
+        Update: {
+          created_at?: string | null
+          role?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
+      team_base_prices: {
+        Row: {
+          category: string
+          created_at: string | null
+          details: string
+          id: string
+          item: string
+          notes: string
+          price: number | null
+          sort_order: number
+          unit: string
+          updated_at: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          category: string
+          created_at?: string | null
+          details?: string
+          id?: string
+          item: string
+          notes?: string
+          price?: number | null
+          sort_order?: number
+          unit?: string
+          updated_at?: string | null
+        }
+        Update: {
+          category?: string
+          created_at?: string | null
+          details?: string
+          id?: string
+          item?: string
+          notes?: string
+          price?: number | null
+          sort_order?: number
+          unit?: string
+          updated_at?: string | null
+        }
+        Relationships: []
+      }
+      team_certificates: {
+        Row: {
+          file_name: string
+          file_path: string
+          id: string
+          issued_on: string
+          issuer: string | null
+          person_id: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          file_name: string
+          file_path: string
+          id?: string
+          issued_on: string
+          issuer?: string | null
+          person_id: string
+          title: string
+        }
+        Update: {
+          file_name?: string
+          file_path?: string
+          id?: string
+          issued_on?: string
+          issuer?: string | null
+          person_id?: string
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "team_certificates_person_id_fkey"
+            columns: ["person_id"]
+            isOneToOne: false
+            referencedRelation: "team_people"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      team_client_packages: {
+        Row: {
+          access_hash: string
+          active: boolean
+          client: string
+          created_at: string
+          facilities: string[]
+          id: string
+          name: string
+          options: NonNullable<Json>
+          pax: number
+          total: number
+        }
+        ComputedFields: never
+        Insert: {
+          access_hash: string
+          active?: boolean
+          client: string
+          created_at?: string
+          facilities?: string[]
+          id?: string
+          name: string
+          options?: NonNullable<Json>
+          pax: number
+          total: number
+        }
+        Update: {
+          access_hash?: string
+          active?: boolean
+          client?: string
+          created_at?: string
+          facilities?: string[]
+          id?: string
+          name?: string
+          options?: NonNullable<Json>
+          pax?: number
+          total?: number
+        }
+        Relationships: []
+      }
+      team_documents: {
+        Row: {
+          category: string | null
+          created_at: string
+          file_name: string
+          file_path: string
+          id: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          category?: string | null
+          created_at?: string
+          file_name: string
+          file_path: string
+          id?: string
+          title: string
+        }
+        Update: {
+          category?: string | null
+          created_at?: string
+          file_name?: string
+          file_path?: string
+          id?: string
+          title?: string
+        }
+        Relationships: []
+      }
+      team_events: {
+        Row: {
+          ends_at: string | null
+          id: string
+          location: string | null
+          notes: string | null
+          person_id: string | null
+          starts_at: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          ends_at?: string | null
+          id?: string
+          location?: string | null
+          notes?: string | null
+          person_id?: string | null
+          starts_at: string
+          title: string
+        }
+        Update: {
+          ends_at?: string | null
+          id?: string
+          location?: string | null
+          notes?: string | null
+          person_id?: string | null
+          starts_at?: string
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "team_events_person_id_fkey"
+            columns: ["person_id"]
+            isOneToOne: false
+            referencedRelation: "team_people"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      team_kpis: {
+        Row: {
+          actual: number
+          created_at: string
+          id: string
+          period: string
+          person_id: string | null
+          target: number
+          title: string
+          unit: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          actual?: number
+          created_at?: string
+          id?: string
+          period: string
+          person_id?: string | null
+          target: number
+          title: string
+          unit?: string | null
+        }
+        Update: {
+          actual?: number
+          created_at?: string
+          id?: string
+          period?: string
+          person_id?: string | null
+          target?: number
+          title?: string
+          unit?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "team_kpis_person_id_fkey"
+            columns: ["person_id"]
+            isOneToOne: false
+            referencedRelation: "team_people"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      team_members: {
+        Row: {
+          active: boolean
+          created_at: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          active?: boolean
+          created_at?: string | null
+          user_id: string
+        }
+        Update: {
+          active?: boolean
+          created_at?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
+      team_messages: {
+        Row: {
+          author: string
+          body: string
+          created_at: string
+          id: string
+        }
+        ComputedFields: never
+        Insert: {
+          author: string
+          body: string
+          created_at?: string
+          id?: string
+        }
+        Update: {
+          author?: string
+          body?: string
+          created_at?: string
+          id?: string
+        }
+        Relationships: []
+      }
+      team_payroll: {
+        Row: {
+          allowance: number
+          base_amount: number
+          deduction: number
+          id: string
+          notes: string | null
+          paid_on: string | null
+          period: string
+          person_id: string
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          allowance?: number
+          base_amount: number
+          deduction?: number
+          id?: string
+          notes?: string | null
+          paid_on?: string | null
+          period: string
+          person_id: string
+          status?: string
+        }
+        Update: {
+          allowance?: number
+          base_amount?: number
+          deduction?: number
+          id?: string
+          notes?: string | null
+          paid_on?: string | null
+          period?: string
+          person_id?: string
+          status?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "team_payroll_person_id_fkey"
+            columns: ["person_id"]
+            isOneToOne: false
+            referencedRelation: "team_people"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      team_people: {
+        Row: {
+          id: string
+          joined_on: string
+          name: string
+          position: string | null
+          status: string
+        }
+        ComputedFields: never
+        Insert: {
+          id?: string
+          joined_on: string
+          name: string
+          position?: string | null
+          status?: string
+        }
+        Update: {
+          id?: string
+          joined_on?: string
+          name?: string
+          position?: string | null
+          status?: string
+        }
+        Relationships: []
+      }
+      team_private_details: {
+        Row: {
+          address: string | null
+          birth_date: string | null
+          created_at: string
+          email: string | null
+          id: string
+          notes: string | null
+          phone: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          address?: string | null
+          birth_date?: string | null
+          created_at?: string
+          email?: string | null
+          id: string
+          notes?: string | null
+          phone?: string | null
+        }
+        Update: {
+          address?: string | null
+          birth_date?: string | null
+          created_at?: string
+          email?: string | null
+          id?: string
+          notes?: string | null
+          phone?: string | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "team_private_details_id_fkey"
+            columns: ["id"]
+            isOneToOne: true
+            referencedRelation: "team_people"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      team_tasks: {
+        Row: {
+          created_at: string
+          description: string | null
+          due_on: string | null
+          id: string
+          person_id: string | null
+          priority: string | null
+          status: string
+          title: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          description?: string | null
+          due_on?: string | null
+          id?: string
+          person_id?: string | null
+          priority?: string | null
+          status?: string
+          title: string
+        }
+        Update: {
+          created_at?: string
+          description?: string | null
+          due_on?: string | null
+          id?: string
+          person_id?: string | null
+          priority?: string | null
+          status?: string
+          title?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "team_tasks_person_id_fkey"
+            columns: ["person_id"]
+            isOneToOne: false
+            referencedRelation: "team_people"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      team_worksheet_backups: {
+        Row: {
+          created_at: string
+          id: string
+          payload: NonNullable<Json>
+          reason: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          payload: NonNullable<Json>
+          reason: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          payload?: NonNullable<Json>
+          reason?: string
+        }
+        Relationships: []
+      }
+      team_worksheet_settings: {
+        Row: {
+          data: NonNullable<Json>
+          id: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          data?: NonNullable<Json>
+          id?: string
+          updated_at?: string
+        }
+        Update: {
+          data?: NonNullable<Json>
+          id?: string
+          updated_at?: string
         }
         Relationships: []
       }
@@ -1164,6 +1968,39 @@ export type Database = {
       [_ in never]: never
     }
     Functions: {
+      cek_donasi_bibit: {
+        Args: { _kode: string }
+        Returns: {
+          catatan: string | null
+          catatan_tim: string | null
+          created_at: string | null
+          dibuat: string
+          diperbarui: string
+          id: number
+          jenis_bibit: string
+          jumlah: number
+          kode: string
+          lokasi_tanam: string | null
+          nama: string
+          status: string
+          updated_at: string | null
+          whatsapp: string
+        }[]
+        SetofOptions: {
+          from: "*"
+          to: "donasi_bibit"
+          isOneToOne: false
+          isSetofReturn: true
+        }
+      }
+      create_team_worksheet_backup: {
+        Args: Record<PropertyKey, never>
+        Returns: string
+      }
+      ggs_receive_booking: {
+        Args: { ip_hash: string; payload: Json }
+        Returns: string
+      }
       has_role: {
         Args: {
           _role: Database["public"]["Enums"]["app_role"]
@@ -1171,6 +2008,35 @@ export type Database = {
         }
         Returns: boolean
       }
+      hidden_portfolio_event_keys: {
+        Args: Record<PropertyKey, never>
+        Returns: string[]
+      }
+      is_team_manager: { Args: Record<PropertyKey, never>; Returns: boolean }
+      mask_nama: { Args: { nama: string }; Returns: string }
+      peringkat_donasi_bibit: {
+        Args: { _batas?: number }
+        Returns: {
+          donasi: number
+          jumlah: number
+          nama: string
+          peringkat: number
+          terakhir: string
+        }[]
+      }
+      restore_team_worksheet_backup: {
+        Args: { document: Json }
+        Returns: undefined
+      }
+      ringkasan_donasi_bibit: {
+        Args: Record<PropertyKey, never>
+        Returns: {
+          total_bibit: number
+          total_donasi: number
+          total_donor: number
+        }[]
+      }
+      team_worksheet_snapshot: { Args: { _reason: string }; Returns: string }
     }
     Enums: {
       app_role: "admin"
