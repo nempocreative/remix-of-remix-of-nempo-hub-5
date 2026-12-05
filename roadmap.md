@@ -49,3 +49,8 @@
 8. [x] Admin logins (GGS CMS, Raksa Bumi) and the booking endpoint no longer require the Lovable-only key:
       `kunciRuntime()` falls back to `APP_SESSION_SECRET`, then the backend service key, so a Vercel deploy works.
       The owner's Vercel project still needs the backend URL/keys set and the new code pushed (cannot be done from here).
+9. [x] External Supabase setup scripts for the WHOLE database (owner request, not only GGS): schema, functions,
+      access rules, storage buckets and bundled seed content, committed to the repo so they travel with the GitHub connection.
+      Done: `database/external/01-schema.sql` + `02-seed.sql`, `scripts/external-db/apply.sh`, GitHub workflow `Setup database`.
+      Verified on an empty PostgreSQL 16 with Supabase stand-ins: applied twice without errors, structure identical to the running
+      database (48 tables, 13 functions, 88 access rules). Not run against the owner's real Supabase (no access).
