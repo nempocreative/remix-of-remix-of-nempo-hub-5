@@ -6,10 +6,17 @@ const balas = async (request: Request, splat: string | undefined) => {
   let layanan: unknown;
   if (request.method === "GET" && jalur === "services") {
     // Services the owner saved in the GGS admin menu "Layanan"; the bundled list when none.
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+    // An unreachable or unconfigured database falls back to the bundled list instead of failing.
     const { daftarLayanan } = await import("@/lib/ggs-layanan");
-    const { data } = await supabaseAdmin.from("ggs_cms").select("data").eq("key", "layanan").maybeSingle();
-    layanan = daftarLayanan(data?.data);
+    let tersimpan: unknown;
+    try {
+      const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
+      const { data } = await supabaseAdmin.from("ggs_cms").select("data").eq("key", "layanan").maybeSingle();
+      tersimpan = data?.data;
+    } catch {
+      tersimpan = undefined;
+    }
+    layanan = daftarLayanan(tersimpan);
   }
   const { status, body } = jawabanGgs(request.method, jalur, layanan);
   return new Response(JSON.stringify(body), {

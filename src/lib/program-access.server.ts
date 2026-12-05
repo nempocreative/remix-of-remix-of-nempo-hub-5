@@ -4,6 +4,11 @@ const KODE_PROGRAM: Record<string, string> = {
   "tahun-baru-budaya-garut": "121212",
 };
 
+/** Server-only: the access code itself, for deriving a fallback session key. */
+export function kodeProgramServer(program: string): string {
+  return KODE_PROGRAM[program] ?? "";
+}
+
 export function cocokkanKodeProgram(program: string, kode: string): boolean {
   const benar = KODE_PROGRAM[program];
   if (!benar) return false;
