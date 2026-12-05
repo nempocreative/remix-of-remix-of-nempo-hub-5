@@ -36,7 +36,10 @@
       The public published site is not available yet, so the final deployed address remains unchecked.
 5. [x] Owner confirmed empty content is intentional; do not restore seed rows merely because tables are empty.
       Old production records/accounts are optional and only imported if a backup is supplied later.
+5a. [x] GGS admin login uses a browser-session cookie with no persistent expiry; password is required again
+      after the browser closes. Unit test and real browser close/reopen flow passed with no runtime errors.
 6. [ ] Publish all currently embedded data and system configuration to the live web (owner requested); keep intentionally empty content empty.
+      Blocked: the publish request was declined, so no live deployment was performed.
 7. [ ] Verify on the owner's actual old tablet after publishing (model/browser unknown; physical device unavailable here).
 
 ## Verified this session
