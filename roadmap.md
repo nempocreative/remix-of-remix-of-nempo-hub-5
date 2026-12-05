@@ -34,7 +34,8 @@
 4. [x] Restore GGS admin login information and CMS defaults; verified login, 13 staff schedules,
       18 discounts, both studio price lists, all admin menus, and the small-screen login screen.
       The public published site is not available yet, so the final deployed address remains unchecked.
-5. [ ] Import any production records and user accounts from the original project (no export received yet)
+5. [x] Owner confirmed empty content is intentional; do not restore seed rows merely because tables are empty.
+      Old production records/accounts are optional and only imported if a backup is supplied later.
 6. [ ] Publish the app
 7. [ ] Verify on the owner's actual old tablet after publishing (model/browser unknown; physical device unavailable here).
 
