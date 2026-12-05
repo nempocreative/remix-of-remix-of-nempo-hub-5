@@ -29,3 +29,4 @@ use the editor.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
 - Built CSS (main app via the `legacy-css` plugin in vite.config.ts, GGS and Garut Beans via their build.sh) goes through `scripts/legacy-css.mjs`, which removes cascade layers and converts modern colors; why: older/cheap phone browsers ignore Tailwind v4 layers and the layout falls apart.
+- GGS service cards embed the same bundled price lists during `patch-beranda.mjs`, using them only while live services are unavailable; why: connection failures must not hide cards, while successful admin data (including an empty list) remains authoritative.

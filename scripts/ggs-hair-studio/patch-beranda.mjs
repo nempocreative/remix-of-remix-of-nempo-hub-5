@@ -4,6 +4,7 @@
 // Usage: node patch-beranda.mjs <ggs-visit app dir>
 import fs from "node:fs";
 import path from "node:path";
+import { servicesFromPricelists } from "./pricelist-services.ts";
 const app = process.argv[2];
 const file = path.join(app, "src/App.tsx");
 let s = fs.readFileSync(file, "utf8");
@@ -14,6 +15,20 @@ const swap = (from, to, all = false) => {
   s = all && typeof from === "string" ? s.split(from).join(to) : s.replace(from, to);
 };
 const aud = "(service as any).audience";
+
+// Embed the owner's price lists so slow/offline requests cannot remove home cards.
+const readList = (name) => JSON.parse(fs.readFileSync(new URL(name, import.meta.url), "utf8"));
+fs.writeFileSync(path.join(app, "src/ggs-bundled-services.json"), JSON.stringify(
+  servicesFromPricelists(readList("./pricelist-pria.json"), readList("./pricelist-wanita.json")),
+));
+fs.copyFileSync(new URL("./service-fallback.ts", import.meta.url), path.join(app, "src/ggs-service-fallback.ts"));
+swap("import './homepage.css';", "import bundledServices from './ggs-bundled-services.json';\nimport { servicesForDisplay } from './ggs-service-fallback';\nimport './homepage.css';");
+swap("() => servicesQuery.data?.filter((service) => service.active) ?? [],",
+  "() => servicesForDisplay(servicesQuery.data, bundledServices as GgsService[]).filter((service) => service.active),");
+swap("servicesQuery.isLoading ?", "servicesQuery.isLoading && !services.length ?", true);
+swap("servicesQuery.isError ?", "servicesQuery.isError && !services.length ?", true);
+swap("if (servicesQuery.isLoading)", "if (servicesQuery.isLoading && !services.length)");
+swap("if (servicesQuery.isError)", "if (servicesQuery.isError && !services.length)");
 
 // Home carousels: the highlighted rows of each price list.
 swap("(service) => service.active && audienceCategoryMap.men.has(service.category.trim().toLowerCase()),",

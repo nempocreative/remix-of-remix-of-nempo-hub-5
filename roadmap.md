@@ -15,6 +15,8 @@
 - [x] Public pages open: home, /wedding-invitation, /lomba, /garut-beans, /team (login screen)
 
 ## Open
+- [x] GGS home service cards embed the bundled pricelists; verified 8 cards per studio,
+      photos, prices and booking forms on tablet/mobile, including failed service requests.
 1. [x] Load bundled content: `database/site-content-seed.sql`, `database/team-base-prices-content.sql`,
       `database/tour-travel-content.sql`, `database/restore-after-remix.sql`
       Blocker: none — the tables they write to now exist; waiting for the user to approve content writes
