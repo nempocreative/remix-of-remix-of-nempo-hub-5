@@ -28,4 +28,4 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
-- Built CSS (main app via the `legacy-css` plugin in vite.config.ts, GGS via build.sh) goes through `scripts/legacy-css.mjs`, which removes cascade layers and converts modern colors; why: older/cheap phone browsers ignore Tailwind v4 layers and the layout falls apart.
+- Built CSS (main app via the `legacy-css` plugin in vite.config.ts, GGS and Garut Beans via their build.sh) goes through `scripts/legacy-css.mjs`, which removes cascade layers and converts modern colors; why: older/cheap phone browsers ignore Tailwind v4 layers and the layout falls apart.

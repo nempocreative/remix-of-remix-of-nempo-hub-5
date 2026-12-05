@@ -18,6 +18,8 @@ bash "$HERE/fixes.sh" "$APP"
 GB_APP_ROOT="$APP" GB_SHIMS="$HERE/shims" NODE_ENV=production npx vite build --config vite.nempo.config.ts
 rm -rf "$ROOT/public/garut-beans"
 cp -R "$APP/dist/nempo" "$ROOT/public/garut-beans"
+# Older phone browsers ignore cascade layers and oklch; rewrite the built CSS for them.
+node "$ROOT/scripts/legacy-css.mjs" "$ROOT"/public/garut-beans/assets/*.css
 # The original page hard-codes its Replit path in the loader image and a few CSS urls.
 grep -rl "/kopi-garut-web/" "$ROOT/public/garut-beans" --include=*.html --include=*.css --include=*.js \
   | xargs -r sed -i "s#/kopi-garut-web/#/garut-beans/#g"
