@@ -4,11 +4,11 @@ import { NempoShell } from "@/components/nempo-shell";
 export const Route = createFileRoute("/program/pasar-seni-garut")({
   head: () => ({
     meta: [
-      { title: "Pasar Seni Garut 2026 — Proposal Program Nempo.id × Kala Muda" },
+      { title: "Pasar Seni Garut 2026 — Proposal Program Nempo × Kala Muda" },
       { name: "description", content: "Nempo.id — Proposal kolaborasi Pasar Seni Garut 2026: festival UMKM, budaya, dan komunitas bernuansa pasar rakyat tempo dulu. Dibuka dengan kata sandi." },
       { name: "robots", content: "noindex" },
       { property: "og:title", content: "Pasar Seni Garut 2026 — Karya dari Pasar Rakyat — Nempo.id" },
-      { property: "og:description", content: "Proposal program Nempo.id × Kala Muda untuk festival budaya, UMKM, dan komunitas kreatif di Garut." },
+      { property: "og:description", content: "Proposal program Nempo × Kala Muda untuk festival budaya, UMKM, dan komunitas kreatif di Garut." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],

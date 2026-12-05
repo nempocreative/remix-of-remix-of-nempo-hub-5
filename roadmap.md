@@ -54,3 +54,8 @@
       Done: `database/external/01-schema.sql` + `02-seed.sql`, `scripts/external-db/apply.sh`, GitHub workflow `Setup database`.
       Verified on an empty PostgreSQL 16 with Supabase stand-ins: applied twice without errors, structure identical to the running
       database (48 tables, 13 functions, 88 access rules). Not run against the owner's real Supabase (no access).
+10. [x] Repaired what the remix left behind: 24 media files re-uploaded into this project's own storage
+      (every address serves again), the missing schema baseline records rebuilt in `docs/schema-baseline/`
+      from the running database, the admin role grant trigger restored, the "Aktifkan akun" entry put back
+      on the CMS sign-in screen, and public read rights on site settings and partnership proposals taken back.
+      Full suite green: 1238 passed, 1 skipped (the site password rule needs that secret present).

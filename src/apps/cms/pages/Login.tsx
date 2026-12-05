@@ -52,6 +52,7 @@ export default function LoginPage({onLogin,initialMode='login'}:{onLogin:(token:
           <button disabled={busy||!configured} className="flex h-11 w-full items-center justify-center gap-2 rounded-lg bg-[#805538] text-xs font-bold text-white shadow-sm transition hover:bg-[#67432d] disabled:cursor-not-allowed disabled:opacity-50">{busy?<span className="h-4 w-4 animate-spin rounded-full border-2 border-white/40 border-t-white"/>:<KeyRound size={15}/>}{copy.button}<ArrowUpRight size={14}/></button>
         </form>
         {mode!=='setpw'&&<div className="mt-5 flex flex-wrap items-center justify-center gap-x-4 gap-y-2 text-xs font-semibold text-[#805538]">
+          {mode!=='activate'&&<button type="button" onClick={()=>switchMode('activate')} className="hover:underline">Aktifkan akun</button>}
           {mode!=='login'&&<button type="button" onClick={()=>switchMode('login')} className="hover:underline">Kembali ke masuk</button>}
         </div>}
         <div className="mt-7 flex flex-wrap items-center justify-between gap-2 border-t border-[#eee6db] pt-5 text-xs text-[#8b7d6c]">
