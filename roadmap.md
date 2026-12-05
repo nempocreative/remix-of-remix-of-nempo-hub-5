@@ -31,8 +31,9 @@
 3. [x] Team workspace sign-in at /team verified end to end — it now opens the workspace
       (Anggota, Tugas, KPI, Dokumen, Diskusi, Acara, Penggajian, Data diri, Sertifikat,
       Penyusunan Paket, Cadangan) with no console or network errors
-4. [ ] Import any production records and user accounts from the original project (no export received yet)
-5. [ ] Publish the app
+4. [ ] Restore GGS admin login information and CMS defaults in the deployed app; verify login and all bundled CMS sections.
+5. [ ] Import any production records and user accounts from the original project (no export received yet)
+6. [ ] Publish the app
 6. [ ] Verify on the owner's actual old tablet after publishing (model/browser unknown; physical device unavailable here).
 
 ## Verified this session

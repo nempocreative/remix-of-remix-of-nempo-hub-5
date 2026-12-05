@@ -68,7 +68,12 @@ function MasukGgs() {
         <img src="/ggs-hair-studio/ggs-logo-192.png" alt="GGS Hair Studio" width={64} height={64} className="size-16 rounded-full object-contain" />
         <div>
           <h1 className="text-2xl font-semibold">Admin GGS Hair Studio</h1>
-          <p className="mt-1 text-sm text-[#6b5a4a]">Ubah jadwal karyawan dan diskon GGS Hair Studio.</p>
+          <p className="mt-1 text-sm text-[#6b5a4a]">Kelola booking, kasir, karyawan, transaksi, diskon, dan layanan GGS Hair Studio.</p>
+        </div>
+        <div className="rounded-xl border border-border bg-muted/40 p-4 text-sm text-muted-foreground" aria-label="Informasi login admin">
+          <p className="font-medium text-foreground">Login khusus admin GGS</p>
+          <p className="mt-1">Gunakan password admin GGS yang sudah ditetapkan. Sesi aktif 12 jam setelah berhasil masuk.</p>
+          <p className="mt-2 text-xs">Isi CMS: Booking, Home Service, Kasir, Karyawan, Transaksi, Poin, Bagi hasil, Dashboard, Backup, Diskon, dan Layanan.</p>
         </div>
         <div className="space-y-2">
           <Label htmlFor="ggs-password">Password</Label>

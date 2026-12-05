@@ -3,6 +3,8 @@ import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import schedule from '../../scripts/ggs-hair-studio/jadwal.json';
 import discounts from '../../scripts/ggs-hair-studio/diskon.json';
+import pria from '../../scripts/ggs-hair-studio/pricelist-pria.json';
+import wanita from '../../scripts/ggs-hair-studio/pricelist-wanita.json';
 
 const seed = readFileSync(new URL('../../database/restore-after-remix.sql', import.meta.url), 'utf8');
 const bundledValue = (key: string) => {
