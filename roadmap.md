@@ -15,10 +15,10 @@
 - [x] Public pages open: home, /wedding-invitation, /lomba, /garut-beans, /team (login screen)
 
 ## Open
-1. [ ] Load bundled content: `database/site-content-seed.sql`, `database/team-base-prices-content.sql`,
+1. [x] Load bundled content: `database/site-content-seed.sql`, `database/team-base-prices-content.sql`,
       `database/tour-travel-content.sql`, `database/restore-after-remix.sql`
       Blocker: none — the tables they write to now exist; waiting for the user to approve content writes
-2. [ ] Create the storage buckets the app writes to: `yearbook-moments`, `team-documents`,
+2. [x] Create the storage buckets the app writes to: `yearbook-moments`, `team-documents`,
       `event-posters`, `lomba-pendaftaran` (none exist yet)
 3. [x] Team workspace sign-in at /team verified end to end — it now opens the workspace
       (Anggota, Tugas, KPI, Dokumen, Diskusi, Acara, Penggajian, Data diri, Sertifikat,
