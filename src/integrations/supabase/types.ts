@@ -2014,6 +2014,18 @@ export type Database = {
       }
       is_team_manager: { Args: Record<PropertyKey, never>; Returns: boolean }
       mask_nama: { Args: { nama: string }; Returns: string }
+      open_team_client_package: {
+        Args: { code: string }
+        Returns: {
+          client: string
+          facilities: string[]
+          id: string
+          name: string
+          options: Json
+          pax: number
+          total: number
+        }[]
+      }
       peringkat_donasi_bibit: {
         Args: { _batas?: number }
         Returns: {
