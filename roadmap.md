@@ -34,3 +34,8 @@
 4. [ ] Import any production records and user accounts from the original project (no export received yet)
 5. [ ] Publish the app
 6. [ ] Verify on the owner's actual old tablet after publishing (model/browser unknown; physical device unavailable here).
+
+## Verified this session
+- GGS admin CMS at `/ggs-hair-studio/admin` opens, the built-in password logs in, and the
+  dashboard (Kasir, Booking, Karyawan, Transaksi, Diskon, Layanan, Backup) renders with no console errors.
+  Entry points confirmed visible on tablet and phone: header icon `aria-label="Login admin"` and the footer "Admin" link.
