@@ -10,9 +10,13 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 // @ts-expect-error plain JS helper without types
 import { legacyCss } from "./scripts/legacy-css.mjs";
+// @ts-expect-error plain JS helper without types
+import { LEGACY_JS_TARGET, POLYFILLS } from "./scripts/legacy-js.mjs";
 
 export default defineConfig({
   vite: {
+    // Old tablets and phones cannot run newer JavaScript syntax.
+    build: { target: LEGACY_JS_TARGET },
     plugins: [
       {
         // Older phone browsers ignore cascade layers and oklch colors, which breaks the layout.
@@ -22,6 +26,9 @@ export default defineConfig({
           for (const file of Object.values(bundle)) {
             if (file.type === "asset" && file.fileName.endsWith(".css")) {
               file.source = await legacyCss(String(file.source), file.fileName);
+            }
+            if (file.type === "chunk" && file.isEntry && this.environment?.name === "client") {
+              file.code = POLYFILLS + "\n" + file.code;
             }
           }
         },
