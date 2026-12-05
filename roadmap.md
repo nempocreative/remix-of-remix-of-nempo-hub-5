@@ -36,7 +36,7 @@
       The public published site is not available yet, so the final deployed address remains unchecked.
 5. [x] Owner confirmed empty content is intentional; do not restore seed rows merely because tables are empty.
       Old production records/accounts are optional and only imported if a backup is supplied later.
-6. [ ] Publish the app
+6. [ ] Publish all currently embedded data and system configuration to the live web (owner requested); keep intentionally empty content empty.
 7. [ ] Verify on the owner's actual old tablet after publishing (model/browser unknown; physical device unavailable here).
 
 ## Verified this session

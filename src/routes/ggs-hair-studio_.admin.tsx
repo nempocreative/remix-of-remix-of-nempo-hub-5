@@ -72,7 +72,7 @@ function MasukGgs() {
         </div>
         <div className="rounded-xl border border-border bg-muted/40 p-4 text-sm text-muted-foreground" aria-label="Informasi login admin">
           <p className="font-medium text-foreground">Login khusus admin GGS</p>
-          <p className="mt-1">Gunakan password admin GGS yang sudah ditetapkan. Sesi aktif 12 jam setelah berhasil masuk.</p>
+          <p className="mt-1">Gunakan password admin GGS yang sudah ditetapkan. Password diminta lagi setelah browser ditutup.</p>
           <p className="mt-2 text-xs">Isi CMS: Booking, Home Service, Kasir, Karyawan, Transaksi, Poin, Bagi hasil, Dashboard, Backup, Diskon, dan Layanan.</p>
         </div>
         <div className="space-y-2">
@@ -170,7 +170,7 @@ function EditorGgs() {
         <div className="border-t border-white/10 p-3">
           <div className="mb-2 flex items-center gap-3 rounded-lg bg-white/5 px-3 py-2.5">
             <div className="grid size-8 place-items-center rounded-full bg-(--ggs-aksen) text-[11px] font-bold text-white">A</div>
-            <div className="min-w-0 flex-1"><p className="truncate text-xs font-semibold text-white">Admin GGS</p><p className="text-[10px] text-[#b5a48e]">Sesi aktif 12 jam</p></div>
+            <div className="min-w-0 flex-1"><p className="truncate text-xs font-semibold text-white">Admin GGS</p><p className="text-[10px] text-[#b5a48e]">Hanya selama browser terbuka</p></div>
             <span className="size-2 rounded-full bg-[#8cc6a2]" />
           </div>
           <button type="button" onClick={logout} className={`${item} text-[#d6c6b4] hover:bg-[#533b31] hover:text-white`}><LogOut size={16} /> Keluar</button>

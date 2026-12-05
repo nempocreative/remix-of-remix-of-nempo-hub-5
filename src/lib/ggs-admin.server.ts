@@ -15,3 +15,12 @@ export function kunciSesiAdminGgs(managedKey: string): string {
   if (!managedKey) throw new Error("Kunci sesi admin GGS belum tersedia.");
   return createHash("sha256").update(`nempo:ggs-admin-session:v1:${managedKey}`, "utf8").digest("hex");
 }
+
+/** No maxAge or cookie expiry: the browser discards this login when it closes. */
+export function konfigurasiSesiAdminGgs(managedKey: string) {
+  return {
+    name: "ggs-admin-session",
+    password: kunciSesiAdminGgs(managedKey),
+    cookie: { httpOnly: true, secure: true, sameSite: "lax" as const, path: "/" },
+  };
+}

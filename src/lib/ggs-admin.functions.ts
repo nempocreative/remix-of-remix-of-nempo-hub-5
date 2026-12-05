@@ -13,12 +13,9 @@ import { ggsBookingSchema, type GgsBooking } from "./ggs-booking";
 import { TEAM_GROUPS } from "../../scripts/ggs-hair-studio/team-data";
 
 async function sesiAdminGgs() {
-  const { kunciSesiAdminGgs } = await import("./ggs-admin.server");
+  const { konfigurasiSesiAdminGgs } = await import("./ggs-admin.server");
   setResponseHeader("Cache-Control", "private, no-store");
-  return useSession<{ ggsAdmin?: boolean }>({
-    name: "ggs-admin-session", password: kunciSesiAdminGgs(process.env["LOVABLE_API_KEY"] ?? ""), maxAge: 60 * 60 * 12,
-    cookie: { httpOnly: true, secure: true, sameSite: "lax", path: "/" },
-  });
+  return useSession<{ ggsAdmin?: boolean }>(konfigurasiSesiAdminGgs(process.env["LOVABLE_API_KEY"] ?? ""));
 }
 
 async function wajibAdmin() {
@@ -28,7 +25,10 @@ async function wajibAdmin() {
 
 export const statusAdminGgs = createServerFn({ method: "GET" }).handler(async () => {
   const session = await sesiAdminGgs();
-  return { unlocked: session.data.ggsAdmin === true };
+  const unlocked = session.data.ggsAdmin === true;
+  // Reissue older persistent logins as browser-session cookies after this change.
+  if (unlocked) await session.update({ ggsAdmin: true });
+  return { unlocked };
 });
 
 export const masukAdminGgs = createServerFn({ method: "POST" })
