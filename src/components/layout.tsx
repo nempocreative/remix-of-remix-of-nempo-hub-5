@@ -9,6 +9,7 @@ import { mainNavItems } from "@/data/main-nav-items";
 import { bottomNavItems } from "@/data/bottom-nav-items";
 import { GREET_MSG, botReply, type ChatMsg } from "@/data/buddy-chat";
 import { useTeamSession } from "@/lib/team-session";
+import { InstallAppBanner } from "@/components/install-app-banner";
 
 import { BookOpenText } from "lucide-react";
 
@@ -721,6 +722,7 @@ export function Layout({ children, hideBottomNav, minimalChrome }: { children: R
       </main>
 
       {/* ── Footer ── */}
+      {!minimalChrome && <InstallAppBanner />}
       {!minimalChrome && <footer className="relative overflow-hidden text-white" style={{ background: "linear-gradient(145deg, #0172B1 0%, #0194f3 55%, #1BA0E2 100%)" }}>
         <div className="pointer-events-none absolute -right-24 -top-28 h-80 w-80 rounded-full bg-sky-400/10 blur-3xl" />
         <div className="pointer-events-none absolute -bottom-32 left-1/4 h-72 w-72 rounded-full bg-emerald-400/10 blur-3xl" />

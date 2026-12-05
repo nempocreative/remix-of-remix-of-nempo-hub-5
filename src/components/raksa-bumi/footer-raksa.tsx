@@ -3,6 +3,7 @@ import { Link } from "@/lib/wouter";
 import { RAKSA_BUMI } from "@/data/raksa-bumi";
 import { NEMPO_INSTAGRAM_URL, NEMPO_WA_URL } from "@/lib/contact";
 import logo from "@/assets/raksa-bumi-logo.jpg";
+import { InstallAppBanner } from "@/components/install-app-banner";
 
 const KOLOM = [
   { judul: "Program", tautan: RAKSA_BUMI.program.map((p) => ({ href: `/raksa-bumi/${p.id}`, label: p.namaSunda })) },
@@ -22,6 +23,8 @@ const KOLOM = [
 
 export function FooterRaksa() {
   return (
+    <>
+    <InstallAppBanner />
     <footer className="rb-cerita relative mt-12 overflow-hidden rounded-3xl p-6 sm:p-8" style={{ color: "var(--na-forest-ink)" }}>
       <img src={RAKSA_BUMI.heroFoto} alt="" loading="lazy" className="absolute inset-0 h-full w-full object-cover opacity-15" />
       <div className="relative grid grid-cols-2 gap-8 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)_minmax(0,1fr)]">
@@ -49,5 +52,6 @@ export function FooterRaksa() {
         Raksa Bumi Garut · <Link href="/program" className="font-bold underline">Program Nempo × Kala Muda</Link>
       </div>
     </footer>
+    </>
   );
 }

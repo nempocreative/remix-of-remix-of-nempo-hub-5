@@ -1,7 +1,6 @@
 import { useEffect, useState } from "react";
 import { Download, LoaderCircle, PlusSquare, Share, EllipsisVertical, Monitor, Smartphone, ArrowDownToLine, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Dialog, DialogContent, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { BANNER_DISMISS_KEY, isBannerSnoozed, isIos, useInstallApp } from "@/lib/install-app";
 
 export function DownloadAppBanner() {
@@ -38,33 +37,33 @@ export function DownloadAppBanner() {
       { icon: PlusSquare, title: "Pasang aplikasi", detail: "Pilih Instal aplikasi atau Tambahkan ke layar utama, lalu konfirmasi." },
     ];
   return (
-    <>
-      <div role="region" aria-label="Download aplikasi Nempo" className="install-app-banner mx-auto mb-2 flex max-w-md items-center gap-3 rounded-lg p-3 md:max-w-xl">
-        <button
-          type="button"
+    <div className="mx-auto max-w-xl">
+      <div role="region" aria-label="Download aplikasi Nempo" className="install-app-banner flex flex-wrap items-center gap-3 rounded-lg p-3">
+        <Button
+          variant="ghost"
+          size="icon"
           onClick={dismiss}
           aria-label="Tutup"
           className="flex size-7 shrink-0 items-center justify-center rounded-full install-app-banner-muted transition-colors hover:bg-secondary"
         >
           <X className="size-4" strokeWidth={2.25} />
-        </button>
-        <img src="/favicon-192.png?v=3" alt="" className="size-11 shrink-0 rounded-lg border border-border bg-background object-contain p-1" />
+        </Button>
+        <img src="/favicon-192.png?v=3" alt="" className="hidden size-11 shrink-0 rounded-lg border border-border bg-background object-contain p-1 min-[420px]:block" />
         <div className="min-w-0 flex-1">
           <p className="install-app-banner-title text-sm font-bold">Aplikasi Nempo.id</p>
-          <p className="install-app-banner-muted mt-0.5 text-xs">Langsung dari layar utama</p>
+          <p className="install-app-banner-muted mt-0.5 text-xs">Dari layar utama</p>
         </div>
-        <Button onClick={() => setGuideOpen(true)} className="install-app-banner-cta min-h-11 shrink-0 gap-2 px-4 text-sm font-bold"><Download />Download</Button>
+        <Button onClick={() => setGuideOpen(!guideOpen)} aria-expanded={guideOpen} aria-controls="nempo-install-guide" className="install-app-banner-cta min-h-11 shrink-0 gap-2 px-4 text-sm font-bold"><Download />Download</Button>
       </div>
-      <Dialog open={guideOpen} onOpenChange={setGuideOpen}>
-        <DialogContent className="install-app-dialog w-[calc(100%-2rem)] max-w-sm max-h-[85dvh] overflow-y-auto rounded-lg p-6 [letter-spacing:0]">
+      {guideOpen && <section id="nempo-install-guide" aria-label="Pasang Nempo.id" className="install-app-dialog mt-4 space-y-4 border-t border-border px-3 py-5">
           <div className="flex items-center gap-4 pr-4">
             <img src="/favicon-192.png?v=3" alt="" className="size-16 shrink-0 rounded-lg border border-border bg-muted object-contain p-2" />
             <div className="min-w-0">
-              <DialogTitle className="text-xl leading-tight [letter-spacing:0]">Pasang Nempo.id</DialogTitle>
+              <h3 className="text-xl leading-tight">Pasang Nempo.id</h3>
               <p className="mt-1 text-xs text-muted-foreground">Event · Wedding · Digital · Tourism</p>
             </div>
           </div>
-          <DialogDescription className="leading-relaxed">Tambahkan Nempo.id ke layar utama perangkat Anda.</DialogDescription>
+          <p className="leading-relaxed text-muted-foreground">Tambahkan Nempo.id ke layar utama perangkat Anda.</p>
           {canPrompt ? (
             <Button disabled={installing} onClick={() => { void install(); }} className="min-h-12 w-full text-sm font-bold">
               {installing ? <LoaderCircle className="motion-safe:animate-spin" /> : <ArrowDownToLine />}
@@ -88,8 +87,7 @@ export function DownloadAppBanner() {
               <Button onClick={() => setGuideOpen(false)} className="min-h-11 w-full font-semibold">Mengerti</Button>
             </>
           )}
-        </DialogContent>
-      </Dialog>
-    </>
+      </section>}
+    </div>
   );
 }

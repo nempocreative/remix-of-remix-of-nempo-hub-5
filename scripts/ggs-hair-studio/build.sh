@@ -16,6 +16,8 @@ cd "$SRC"
 if [ -d .git ]; then git restore .; fi
 pnpm install --filter "@workspace/ggs-visit..." --ignore-scripts --frozen-lockfile
 APP="$SRC/artifacts/ggs-visit"
+# Generate the full bundled visitor content before the page embeds its network fallbacks.
+node "$HERE/content.mjs" "$SRC/artifacts/api-server/src/routes/ggs.ts" "$ROOT/src/data/ggs-hair-studio-content.json"
 node "$HERE/patch-logo.mjs" "$APP" "$HERE/brand"
 node "$HERE/patch-no-star-icons.mjs" "$APP"
 node "$HERE/patch-menu.mjs" "$APP"

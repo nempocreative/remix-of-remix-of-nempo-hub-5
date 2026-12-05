@@ -8,7 +8,11 @@ import { servicesFromPricelists, rupiahLabel, lowestPrice, photo } from "../../s
 import { whatsappFor, serviceWaText, bookingWaText } from "../../scripts/ggs-hair-studio/ggs-whatsapp";
 
 const services = servicesFromPricelists(pria, wanita);
-const find = (name: string) => services.find((s) => s.name === name)!;
+const find = (name: string) => {
+  const service = services.find((s) => s.name === name);
+  if (!service) throw new Error(`Missing service: ${name}`);
+  return service;
+};
 
 describe("GGS home page services", () => {
   it("books men's services on the barber WhatsApp 0813-3335-9200", () => {
@@ -46,7 +50,7 @@ describe("GGS home page services", () => {
   });
 
   it("each service shows the photo that matches it", () => {
-    const img = (name: string) => find(name).imageUrl.split("/").pop();
+    const img = (name: string) => find(name).imageUrl.split("/").pop()?.replace(/\.webp$/, '.jpg');
     expect(img("Botak licin")).toBe("men-shave-service.jpg");
     expect(img("Anak & pelajar")).toBe("men-kids-cut-service.jpg");
     expect(img("Creambath, pijat kepala & bahu")).toBe("men-creambath-service.jpg");
@@ -62,7 +66,11 @@ describe("GGS home page services", () => {
   it("every photo a service uses exists in the photo folder", () => {
     const used = new Set(services.map((s) => s.imageUrl.split("/").pop()));
     const files = new Set(fs.readdirSync(path.resolve(__dirname, "../../scripts/ggs-hair-studio/pricelist-photos")));
-    for (const f of used) expect(files.has(f!), f).toBe(true);
+    for (const f of used) {
+      if (!f) throw new Error('Missing image filename');
+      expect(files.has(f.replace(/\.webp$/, '.jpg')), f).toBe(true);
+      expect(fs.existsSync(path.resolve(__dirname, '../../public/ggs-hair-studio', f)), f).toBe(true);
+    }
     expect(photo("wanita", "Lulur scrub badan", "Body Treatment")).toBe("women-body-service.jpg");
   });
 

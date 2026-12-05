@@ -77,7 +77,7 @@ export function GgsHomeServices() {
       </header>
       <div key={active} id="ggs-hs-panel" role="tabpanel" aria-labelledby={`ggs-hs-tab-${active}`} className="ggs-hs__panel">
         <div className="ggs-hs__media">
-          <img src={`/ggs-hair-studio/${image}.jpg`} alt={alt} loading="lazy" width="800" height="1000" />
+          <img src={`/ggs-hair-studio/${image}.webp`} alt={alt} loading="lazy" width="800" height="1000" />
         </div>
         <div className="ggs-hs__body">
           <div className="ggs-hs__intro">

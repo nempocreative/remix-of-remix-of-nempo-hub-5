@@ -22,13 +22,20 @@ fs.writeFileSync(path.join(app, "src/ggs-bundled-services.json"), JSON.stringify
   servicesFromPricelists(readList("./pricelist-pria.json"), readList("./pricelist-wanita.json")),
 ));
 fs.copyFileSync(new URL("./service-fallback.ts", import.meta.url), path.join(app, "src/ggs-service-fallback.ts"));
-swap("import './homepage.css';", "import bundledServices from './ggs-bundled-services.json';\nimport { servicesForDisplay } from './ggs-service-fallback';\nimport './homepage.css';");
+fs.copyFileSync(new URL('../../src/data/ggs-hair-studio-content.json', import.meta.url), path.join(app, 'src/ggs-bundled-content.json'));
+swap("import './homepage.css';", "import bundledServices from './ggs-bundled-services.json';\nimport bundledContent from './ggs-bundled-content.json';\nimport { servicesForDisplay } from './ggs-service-fallback';\nimport './homepage.css';");
 swap("() => servicesQuery.data?.filter((service) => service.active) ?? [],",
   "() => servicesForDisplay(servicesQuery.data, bundledServices as GgsService[]).filter((service) => service.active),");
 swap("servicesQuery.isLoading ?", "servicesQuery.isLoading && !services.length ?", true);
 swap("servicesQuery.isError ?", "servicesQuery.isError && !services.length ?", true);
 swap("if (servicesQuery.isLoading)", "if (servicesQuery.isLoading && !services.length)");
 swap("if (servicesQuery.isError)", "if (servicesQuery.isError && !services.length)");
+swap('const products = productsQuery.data ?? [];', 'const products = servicesForDisplay(productsQuery.data, bundledContent.products as GgsProduct[]);');
+swap('const site = siteQuery.data;', 'const site = siteQuery.data ?? bundledContent.site as GgsSiteContent;');
+swap('productsQuery.isLoading ?', 'productsQuery.isLoading && !products.length ?', true);
+swap('productsQuery.isError ?', 'productsQuery.isError && !products.length ?', true);
+swap('siteQuery.isLoading ?', 'siteQuery.isLoading && !site ?', true);
+swap('siteQuery.isError ?', 'siteQuery.isError && !site ?', true);
 
 // Home carousels: the highlighted rows of each price list.
 swap("(service) => service.active && audienceCategoryMap.men.has(service.category.trim().toLowerCase()),",

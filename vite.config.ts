@@ -11,7 +11,7 @@ import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 // @ts-expect-error plain JS helper without types
 import { legacyCss } from "./scripts/legacy-css.mjs";
 // @ts-expect-error plain JS helper without types
-import { LEGACY_JS_TARGET, POLYFILLS } from "./scripts/legacy-js.mjs";
+import { LEGACY_JS_TARGET, browserPolyfills } from "./scripts/legacy-js.mjs";
 
 export default defineConfig({
   vite: {
@@ -23,12 +23,15 @@ export default defineConfig({
         name: "legacy-css",
         apply: "build",
         async generateBundle(_opts, bundle) {
+          if (this.environment?.name === 'client') {
+            this.emitFile({ type: 'asset', fileName: 'browser-compat.js', source: await browserPolyfills() });
+          }
           for (const file of Object.values(bundle)) {
             if (file.type === "asset" && file.fileName.endsWith(".css")) {
               file.source = await legacyCss(String(file.source), file.fileName);
             }
             if (file.type === "chunk" && file.isEntry && this.environment?.name === "client") {
-              file.code = POLYFILLS + "\n" + file.code;
+              file.code = (await browserPolyfills()) + "\n" + file.code;
             }
           }
         },

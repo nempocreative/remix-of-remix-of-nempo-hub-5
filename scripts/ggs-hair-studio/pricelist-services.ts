@@ -105,7 +105,7 @@ export function servicesFromPricelists(pria: PricelistSection[], wanita: Priceli
           audience,
           featured: featured.includes(name),
           active: true,
-          imageUrl: `${imageBase}${photo(audience, name, section.title)}`,
+          imageUrl: `${imageBase}${photo(audience, name, section.title).replace(/\.jpg$/, '.webp')}`,
         });
       }
     }

@@ -15,15 +15,22 @@
 - [x] Public pages open: home, /wedding-invitation, /lomba, /garut-beans, /team (login screen)
 
 ## Open
+- [x] Audit bundled visitor content and embedded GGS media; restore missing GGS schedule/promos,
+      banners, partners, portfolio, events, Tour and Travel and 51 team price rows without overwriting edits.
+- [x] Convert 85 GGS photos/icons to WebP (photo payload 6,694 KB -> 3,244 KB),
+      preserve JPEG/PNG fallbacks and PNG device/print icons; no broken images in mobile/tablet checks.
+- [x] Move the app download offer directly above shared footers; installation instructions expand inline.
+- [x] Extend old-browser support with observer and secure ID polyfills and viewport/clip fallbacks;
+      GGS tested with missing observers and blocked WebP. Actual antique hardware remains unverified.
 - [x] GGS home service cards embed the bundled pricelists; verified 8 cards per studio,
       photos, prices and booking forms on tablet/mobile, including failed service requests.
 1. [x] Load bundled content: `database/site-content-seed.sql`, `database/team-base-prices-content.sql`,
       `database/tour-travel-content.sql`, `database/restore-after-remix.sql`
-      Blocker: none — the tables they write to now exist; waiting for the user to approve content writes
 2. [x] Create the storage buckets the app writes to: `yearbook-moments`, `team-documents`,
-      `event-posters`, `lomba-pendaftaran` (none exist yet)
+      `event-posters`, `lomba-pendaftaran`
 3. [x] Team workspace sign-in at /team verified end to end — it now opens the workspace
       (Anggota, Tugas, KPI, Dokumen, Diskusi, Acara, Penggajian, Data diri, Sertifikat,
       Penyusunan Paket, Cadangan) with no console or network errors
 4. [ ] Import any production records and user accounts from the original project (no export received yet)
 5. [ ] Publish the app
+6. [ ] Verify on the owner's actual old tablet after publishing (model/browser unknown; physical device unavailable here).

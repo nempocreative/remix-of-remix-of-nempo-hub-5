@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Owner request: GGS photos and icons are shrunk so the site loads light. Runs on the built copy
-# (public/ggs-hair-studio) after every rebuild; names and formats stay the same, so no link changes.
+# (public/ggs-hair-studio) after every rebuild; WebP references and old URL aliases stay valid.
 # A file is only replaced when the smaller copy is actually smaller.
 # Usage: bash optimize-images.sh <built site dir>
 set -euo pipefail
@@ -33,3 +33,4 @@ done < <(find "$DIR" -type f -iname '*.png' -print0)
 rm -rf "$TMP"
 after=$(du -sb "$DIR" | cut -f1)
 echo "GGS images: $((before / 1024)) KB -> $((after / 1024)) KB"
+python3 "$(dirname "$0")/webp-images.py" "$DIR"

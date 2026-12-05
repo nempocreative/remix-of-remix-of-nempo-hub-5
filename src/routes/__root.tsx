@@ -93,6 +93,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "apple-touch-icon", type: "image/png", href: "/apple-touch-icon.png?v=3" },
     ];
     return {
+      scripts: [{ src: '/browser-compat.js' }],
       meta: [
         { charSet: "utf-8" },
         { name: "viewport", content: "width=device-width, initial-scale=1" },

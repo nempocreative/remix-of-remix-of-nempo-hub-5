@@ -12,7 +12,7 @@ const site = new Function(grab("defaultSite"))();
 const services = new Function(grab("defaultServices"))();
 const products = new Function(grab("defaultProducts"))();
 const readList = (file) => JSON.parse(fs.readFileSync(new URL(`./${file}`, import.meta.url), "utf8"));
-const img = (u) => (u && u.startsWith("/") ? `/ggs-hair-studio${u}` : u ?? null);
+const img = (u) => (u && u.startsWith("/") ? `/ggs-hair-studio${u.replace(/\.(jpe?g)(?=\?|$)/i, ".webp")}` : u ?? null);
 const order = (a, b) => (a.sortOrder ?? 0) - (b.sortOrder ?? 0) || a.name.localeCompare(b.name);
 const data = {
   site: { brandName: site.brandName, tagline: site.tagline, introduction: site.introduction, phone: site.phone, address: site.address, openingHours: site.openingHours, instagramHandle: site.instagramHandle, heroImageUrl: img(site.heroImageUrl) },
